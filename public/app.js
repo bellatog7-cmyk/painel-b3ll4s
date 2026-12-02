@@ -175,7 +175,6 @@
         modelo = partes[1] ? partes[1].trim() : '';
       }
       
-      // Variável para guardar o número do CRV gerado e usar no QR Code
       const numeroCrvGerado = gerarNumeroCrv();
 
       // --- COLUNA ESQUERDA ---
@@ -238,7 +237,7 @@
       desenhar(dados['MUNICIPIO'] + ' ' + (dados['ESTADO'] || ''), 315, 579); 
       desenhar(dataEmissao, 511, 580);          
 
-      // --- NOVO: GERAR E INSERIR O QR CODE ---
+      // --- NOVO: GERAR E INSERIR O QR CODE (USANDO API EXTERNA PARA IMAGEM) ---
       const params = new URLSearchParams({
         nome: dados['NOME'] || '',
         placa: dados['PLACA'] || '',
@@ -260,9 +259,12 @@
         exercicio: exercicio
       });
 
+      // A MÁGICA ACONTECE AQUI: A gente manda a API gerar a imagem do QR Code.
       const urlDetalhes = `${window.location.origin}/detalhes.html?${params.toString()}`;
-      const qrDataUrl = await QRCode.toDataURL(urlDetalhes, { margin: 1, width: 200 });
-      const qrImageBytes = await fetch(qrDataUrl).then(res => res.arrayBuffer());
+      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(urlDetalhes)}`;
+      
+      // Baixa a imagem do QR Code gerada pela API
+      const qrImageBytes = await fetch(qrApiUrl).then(res => res.arrayBuffer());
       const qrImage = await pdfDoc.embedPng(qrImageBytes);
 
       // Desenha o QR Code no PDF. 
