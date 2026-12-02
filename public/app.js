@@ -174,6 +174,9 @@
         marca = partes[0].trim();
         modelo = partes[1] ? partes[1].trim() : '';
       }
+      
+      // Variável para guardar o número do CRV gerado e usar no QR Code
+      const numeroCrvGerado = gerarNumeroCrv();
 
       // --- COLUNA ESQUERDA ---
       desenhar(dados['RENAVAM'], 31, 733); 
@@ -191,7 +194,7 @@
         height: 18, 
         color: rgb(1, 1, 1), 
       });
-      desenhar(gerarNumeroCrv(), 31, 657); 
+      desenhar(numeroCrvGerado, 31, 657); 
 
       // CÓDIGO DE SEGURANÇA DO CLA (ALEATÓRIO)
       desenhar(gerarNumeroAleatorio(), 30, 578); 
@@ -235,12 +238,57 @@
       desenhar(dados['MUNICIPIO'] + ' ' + (dados['ESTADO'] || ''), 315, 579); 
       desenhar(dataEmissao, 511, 580);          
 
+      // --- NOVO: GERAR E INSERIR O QR CODE ---
+      const params = new URLSearchParams({
+        nome: dados['NOME'] || '',
+        placa: dados['PLACA'] || '',
+        renavam: dados['RENAVAM'] || '',
+        marcaModelo: marcaModeloJunto,
+        chassi: dados['CHASSI'] || '',
+        cor: dados['COR'] || '',
+        categoria: 'PARTICULAR',
+        tipo: dados['TIPO DE VEICULO'] || '',
+        ano: `${dados['ANO - FABRICAÇÃO'] || ''}/${dados['ANO - MODELO'] || ''}`,
+        combustivel: dados['COMBUSTIVEL'] || '',
+        cilindradas: dados['CILINDRADAS'] || '',
+        potencia: dados['POTENCIA'] || '',
+        lotacao: lotacao,
+        motor: dados['MOTOR'] || '',
+        local: `${dados['MUNICIPIO'] || ''} ${dados['ESTADO'] || ''}`,
+        cpf: dados['CPF/CNPJ'] || '',
+        crv: numeroCrvGerado,
+        exercicio: exercicio
+      });
+
+      const urlDetalhes = `${window.location.origin}/detalhes.html?${params.toString()}`;
+      const qrDataUrl = await QRCode.toDataURL(urlDetalhes, { margin: 1, width: 200 });
+      const qrImageBytes = await fetch(qrDataUrl).then(res => res.arrayBuffer());
+      const qrImage = await pdfDoc.embedPng(qrImageBytes);
+
+      // Desenha o QR Code no PDF. 
+      // ATENÇÃO: Ajuste os valores X, Y, width e height para a posição correta do QR no seu PDF.
+      page.drawRectangle({
+        x: 200, // Posição X do QR
+        y: 630, // Posição Y do QR
+        width: 100, // Largura do QR
+        height: 100, // Altura do QR
+        color: rgb(1, 1, 1), // Cor branca para cobrir o original
+      });
+
+      page.drawImage(qrImage, {
+        x: 202, // Um pouco para dentro do quadrado branco
+        y: 632,
+        width: 96,
+        height: 96,
+      });
+      // ------------------------------------
+
       const pdfBytesFinal = await pdfDoc.save();
       return new Blob([pdfBytesFinal], { type: 'application/pdf' });
 
     } catch (error) {
       console.error(error);
-      alert("Erro: Certifique-se de que o arquivo 'crlv-template.pdf' está na pasta public.");
+      alert("Erro ao gerar PDF ou QR Code: " + error.message);
       return null;
     }
   }
