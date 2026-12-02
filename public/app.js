@@ -156,8 +156,8 @@
 
       // --- COLUNA DIREITA ---
       desenhar('PARTICULAR', 318, 757); // 840 - 183 = 657 - 8
-      // Capacidade: pega a quantidade de passageiros e desenha no lugar do *,*
-      desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 743); 
+      // Desenha apenas o ponto no meio dos asteriscos
+      desenhar('.', 520, 753); 
       
  desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 720);
       
