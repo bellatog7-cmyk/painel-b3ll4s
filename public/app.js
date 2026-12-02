@@ -135,8 +135,8 @@
       };
 
       // COLUNA ESQUERDA
-      desenhar(dados['RENAVAM'], 31, 730); // Desceu 8 pontos
-      desenhar(dados['PLACA'], 30, 700);   // Desceu 12 pontos
+      desenhar(dados['RENAVAM'], 33, 724); 
+      desenhar(dados['PLACA'], 33, 695);   
 
       
       // Datas e Anos (usei a mesma altura da Placa)
