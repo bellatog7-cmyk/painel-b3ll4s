@@ -193,10 +193,9 @@
       // CÓDIGO DE SEGURANÇA DO CLA (ALEATÓRIO)
       desenhar(gerarNumeroAleatorio(), 30, 578); 
 
-      // DESENHA APENAS A MARCA E O MODELO (Sem os nomes "MARCA:" e "MODELO:")
-      // Subimos o Modelo para Y: 530 para não bater na linha do ESPÉCIE
-      desenhar(marca, 32, 543);    
-      desenhar(modelo, 32, 530); 
+      // DESENHA MARCA E MODELO JUNTOS NA MESMA LINHA
+      const marcaModeloJunto = `${marca} ${modelo}`.trim();
+      desenhar(marcaModeloJunto, 32, 543);    
       
       desenhar(dados['ESPECIE'] + ' ' + (dados['TIPO DE VEICULO'] || ''), 31, 508); 
       
