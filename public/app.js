@@ -4,6 +4,15 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
+  // Função para gerar um número aleatório de 11 dígitos
+  function gerarNumeroAleatorio() {
+    let numero = '';
+    for (let i = 0; i < 11; i++) {
+      numero += Math.floor(Math.random() * 10);
+    }
+    return numero;
+  }
+
   // --- PARTE 1: EFEITOS VISUAIS ---
   if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const cursorTrail = document.createElement('span');
@@ -88,7 +97,6 @@
         <div class="form-actions"><span id="atpve-message" role="status"></span><button class="primary-button" type="submit">Gerar Documento</button></div>
       </form>`;
   } else if (currentModule !== 'crlv') {
-    // Tela para os outros módulos (DUT, CNH, etc.)
     document.querySelector('#main-content').innerHTML = `<section class="intro"><h1>${escapeHtml(modules[currentModule])}</h1></section><section class="card module-placeholder"><h2>Módulo em preparação</h2><p>Este módulo será configurado em uma etapa própria. O gerador de demonstração CRLV já está disponível.</p><a href="?mod=crlv">← Voltar ao módulo CRLV</a></section>`;
   }
 
@@ -135,42 +143,44 @@
       };
 
       // --- COLUNA ESQUERDA ---
-      // --- COLUNA ESQUERDA ---
-      // (Diminuí 8 pontos no Y para a base do texto encostar na linha)
       desenhar(dados['RENAVAM'], 31, 733); 
-      desenhar(dados['PLACA'], 31, 706);   // 840 - 128 = 712 - 8
-      desenhar(exercicio, 104, 706);       // 840 - 127 = 713 - 8
+      desenhar(dados['PLACA'], 31, 706);   
+      desenhar(exercicio, 104, 706);       
       
-      desenhar(dados['ANO - FABRICAÇÃO'], 33, 681); // 840 - 154 = 686 - 8
-      desenhar(dados['ANO - MODELO'], 103, 681);    // 840 - 154 = 686 - 8
+      desenhar(dados['ANO - FABRICAÇÃO'], 33, 681); 
+      desenhar(dados['ANO - MODELO'], 103, 681);    
       
-      // O Número do CRV deixei de fora, pois não vem na consulta
-      
-      // Pulando o Código de Segurança para não sobrescrever o ***
-      
-      desenhar(dados['MARCA/MODELO'], 32, 543); // 840 - 289 = 551 (tirei 8 para assentar na linha)   
-      desenhar(dados['CHASSI'], 133, 475);      // 840 - 255 = 585 (tirei 8 para assentar na linha)
-      
-      desenhar(dados['COR'], 32, 438);          // 840 - 394 = 446 - 8
-      desenhar(dados['COMBUSTIVEL'], 103, 438); // 840 - 394 = 446 - 8
-            // --- COLUNA DIREITA ---
-      desenhar('PARTICULAR', 318, 757); // 840 - 183 = 657 - 8
+      // CÓDIGO DE SEGURANÇA DO CLA (ALEATÓRIO)
+      desenhar(gerarNumeroAleatorio(), 30, 578); 
 
-      // Capacidade: deixa os asteriscos originais do PDF e não desenha nada por cima
-      // desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 753); 
-      // 2. Desenha o texto que você quer por cima do quadrado branco
-      desenhar('.', 520, 747); // Ajuste o X e Y para o ponto ficar no lugar certo
+      desenhar(dados['MARCA/MODELO'], 32, 543);    
+      desenhar(dados['ESPECIE'], 31, 508);       // ESPÉCIE / TIPO
       
- desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 720);
+      desenhar(dados['PLACA ANTERIOR / UF'], 31, 475); // PLACA ANTERIOR / UF
+      desenhar(dados['CHASSI'], 133, 475);      
       
-      desenhar(dados['NÚM. MOTOR'], 316, 695);  // 840 - 141 = 699 - 8
-      desenhar(dados['CARROCERIA'], 315, 666);  // 840 - 166 = 674 - 8
+      desenhar(dados['COR'], 32, 438);          
+      desenhar(dados['COMBUSTIVEL'], 103, 438); 
+
+      // --- COLUNA DIREITA ---
+      desenhar('PARTICULAR', 318, 757); 
+
+      // Capacidade: desenha o ponto no lugar
+      desenhar('.', 520, 747); 
       
-      desenhar(dados['NOME'], 315, 613);        // 840 - 219 = 621 - 8
-      desenhar(dados['CPF/CNPJ'], 464, 613);    // 840 - 222 = 618 - 8
+      // Potência / Cilindrada
+      desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 720);
       
-      desenhar(dados['MUNICIPIO'], 315, 579);   // 840 - 253 = 587 - 8
-      desenhar(dataEmissao, 511, 580);          // 840 - 252 = 588 - 8   
+      desenhar(dados['NÚM. MOTOR'], 316, 695);  
+      
+      // CARROCERIA (Puxa da consulta ou coloca NÃO APLICÁVEL)
+      desenhar(dados['CARROCERIA'] || 'NÃO APLICÁVEL', 315, 666);  
+      
+      desenhar(dados['NOME'], 315, 613);        
+      desenhar(dados['CPF/CNPJ'], 464, 613);    
+      
+      desenhar(dados['MUNICIPIO'], 315, 579);   
+      desenhar(dataEmissao, 511, 580);          
 
       const pdfBytesFinal = await pdfDoc.save();
       return new Blob([pdfBytesFinal], { type: 'application/pdf' });
