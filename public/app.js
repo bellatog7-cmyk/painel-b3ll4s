@@ -138,7 +138,7 @@
       // --- COLUNA ESQUERDA ---
       // (Diminuí 8 pontos no Y para a base do texto encostar na linha)
       desenhar(dados['RENAVAM'], 31, 733); 
-      desenhar(dados['PLACA'], 31, 708);   // 840 - 128 = 712 - 8
+      desenhar(dados['PLACA'], 31, 706);   // 840 - 128 = 712 - 8
       desenhar(exercicio, 104, 705);       // 840 - 127 = 713 - 8
       
       desenhar(dados['ANO - FABRICAÇÃO'], 31, 678); // 840 - 154 = 686 - 8
