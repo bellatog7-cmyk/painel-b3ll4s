@@ -226,7 +226,7 @@
       desenhar(dados['CARROCERIA'] || 'NÃO APLICAVEL', 315, 666);  
       
       // NOME (Subido para Y: 645)
-      desenhar(dados['NOME'], 315, 649);        
+      desenhar(dados['NOME'], 315, 645);        
       desenhar(dados['CPF/CNPJ'], 464, 613);    
       
       desenhar(dados['MUNICIPIO'] + ' ' + (dados['ESTADO'] || ''), 315, 579); 
