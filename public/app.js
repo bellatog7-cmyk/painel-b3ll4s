@@ -135,9 +135,9 @@
       };
 
       // COLUNA ESQUERDA
-      desenhar(dados['RENAVAM'], 35, 715); 
+      // COLUNA ESQUERDA (Apenas Renavam e Placa por enquanto)
+      desenhar(dados['RENAVAM'], 35, 712); 
       desenhar(dados['PLACA'], 35, 685);   
-
       
       // Datas e Anos (usei a mesma altura da Placa)
       desenhar(exercicio, 180, 700);       // Exercício na mesma linha da placa
