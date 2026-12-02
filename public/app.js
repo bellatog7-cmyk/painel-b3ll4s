@@ -151,7 +151,7 @@
       desenhar(dados['MARCA/MODELO'], 32, 543); // 840 - 289 = 551 - 8
       desenhar(dados['ESPECIE'], 31, 508);      // 840 - 324 = 516 - 8
       
-      desenhar(dados['CHASSI'], 133, 577);      // 840 - 255 = 585 - 8
+      desenhar(dados['CHASSI'], 133, 258);      // 840 - 255 = 585 - 8
       desenhar(dados['COR'], 32, 438);          // 840 - 394 = 446 - 8
       desenhar(dados['COMBUSTIVEL'], 103, 438); // 840 - 394 = 446 - 8
 
