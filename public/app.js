@@ -157,7 +157,7 @@
       // Capacidade: deixa os asteriscos originais do PDF e não desenha nada por cima
       // desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 753); 
       // 2. Desenha o texto que você quer por cima do quadrado branco
-      desenhar('.', 520, 745); // Ajuste o X e Y para o ponto ficar no lugar certo
+      desenhar('.', 520, 747); // Ajuste o X e Y para o ponto ficar no lugar certo
       
  desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 720);
       
