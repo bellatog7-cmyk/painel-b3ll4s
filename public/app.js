@@ -155,7 +155,7 @@
       desenhar(dados['COMBUSTIVEL'], 103, 438); // 840 - 394 = 446 - 8
 
       // --- COLUNA DIREITA ---
-      desenhar('PARTICULAR', 318, 782); // 840 - 183 = 657 - 8
+      desenhar('PARTICULAR', 318, 772); // 840 - 183 = 657 - 8
       desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 743); // 840 - 89 = 751 - 8
       
       desenhar(dados['POTENCIA'], 318, 718);    // 840 - 114 = 726 - 8
