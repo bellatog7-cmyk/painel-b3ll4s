@@ -161,7 +161,7 @@
       desenhar(dados['POTENCIA'], 318, 718);    // 840 - 114 = 726 - 8
       desenhar(dados['CILINDRADAS'], 383, 718); // 840 - 114 = 726 - 8
       
-      desenhar(dados['NÚM. MOTOR'], 316, 699);  // 840 - 141 = 699 - 8
+      desenhar(dados['NÚM. MOTOR'], 316, 695);  // 840 - 141 = 699 - 8
       desenhar(dados['CARROCERIA'], 315, 666);  // 840 - 166 = 674 - 8
       
       desenhar(dados['NOME'], 315, 613);        // 840 - 219 = 621 - 8
