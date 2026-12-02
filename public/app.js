@@ -153,6 +153,8 @@
       
       desenhar(dados['COR'], 32, 438);          // 840 - 394 = 446 - 8
       desenhar(dados['COMBUSTIVEL'], 103, 438); // 840 - 394 = 446 - 8
+            // --- COLUNA DIREITA ---
+      desenhar('PARTICULAR', 318, 757); // 840 - 183 = 657 - 8
 
       // Capacidade: deixa os asteriscos originais do PDF e não desenha nada por cima
       // desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 753); 
