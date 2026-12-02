@@ -223,7 +223,7 @@
       desenhar(dados['MOTOR'], 316, 695);  
       
       // LOTAÇÃO AUTOMÁTICA (Posição X: 540, Y: 691)
-      desenhar(lotacao, 540, 691); 
+      desenhar(lotacao, 540, 675); 
       
       // CARROCERIA
       desenhar(dados['CARROCERIA'] || 'NÃO APLICAVEL', 315, 666);  
