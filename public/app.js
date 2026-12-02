@@ -157,7 +157,7 @@
       // --- COLUNA DIREITA ---
       desenhar('PARTICULAR', 318, 757); // 840 - 183 = 657 - 8
       // Desenha apenas o ponto no meio dos asteriscos
-      desenhar('.', 520, 753); 
+      desenhar('.', 523, 756); 
       
  desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 720);
       
