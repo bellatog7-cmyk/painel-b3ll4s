@@ -145,7 +145,7 @@
       const pdfDoc = await PDFDocument.load(pdfBytes);
       const page = pdfDoc.getPages()[0];
       
-      // FONTE ALTERADA PARA COURIER BOLD (Parecida com a do documento oficial)
+      // FONTE ALTERADA PARA COURIER BOLD
       const font = await pdfDoc.embedFont(StandardFonts.CourierBold);
 
       const desenhar = (texto, x, y, size = 10) => {
@@ -164,23 +164,23 @@
       // NÚMERO DO CRV (Apaga os *** e sobe o número)
       page.drawRectangle({
         x: 31,
-        y: 625, // Posição Y do quadrado branco
-        width: 120, // Largura para cobrir os ***
-        height: 18, // Altura do quadrado branco (diminuí para não apagar a linha de baixo)
-        color: rgb(1, 1, 1), // Cor branca
+        y: 640, // Subimos o quadrado branco
+        width: 120, 
+        height: 18, 
+        color: rgb(1, 1, 1), 
       });
-      desenhar(gerarNumeroCrv(), 31, 645); // Subi o Y de 637 para 645
+      desenhar(gerarNumeroCrv(), 31, 658); // Subimos o número
 
       // CÓDIGO DE SEGURANÇA DO CLA (ALEATÓRIO)
       desenhar(gerarNumeroAleatorio(), 30, 578); 
 
       desenhar(dados['MARCA/MODELO'], 32, 543);    
-      desenhar(dados['ESPECIE'] + ' ' + (dados['TIPO DE VEICULO'] || ''), 31, 508); // Juntei Espécie e Tipo
+      desenhar(dados['ESPECIE'] + ' ' + (dados['TIPO DE VEICULO'] || ''), 31, 508); 
       
-      // PLACA ANTERIOR / UF (Puxando o mesmo valor da placa atual)
+      // PLACA ANTERIOR / UF
       desenhar(dados['PLACA'], 31, 475); 
-      // Ajustei o Chassi para ficar mais para a esquerda (x: 120 em vez de 133)
-      desenhar(dados['CHASSI'], 120, 475);      
+      // CHASSI (Empurrado para a direita: x 135)
+      desenhar(dados['CHASSI'], 135, 475);      
       
       desenhar(dados['COR'], 32, 438);          
       desenhar(dados['COMBUSTIVEL'], 103, 438); 
@@ -188,7 +188,7 @@
       // --- COLUNA DIREITA ---
       desenhar('PARTICULAR', 318, 757); 
 
-      // Capacidade: desenha o ponto no lugar
+      // Capacidade
       desenhar('.', 520, 747); 
       
       // Potência / Cilindrada
@@ -196,13 +196,13 @@
       
       desenhar(dados['NÚM. MOTOR'], 316, 695);  
       
-      // CARROCERIA (Puxa da consulta ou coloca NÃO APLICÁVEL)
+      // CARROCERIA
       desenhar(dados['CARROCERIA'] || 'NÃO APLICAVEL', 315, 666);  
       
       desenhar(dados['NOME'], 315, 613);        
       desenhar(dados['CPF/CNPJ'], 464, 613);    
       
-      desenhar(dados['MUNICIPIO'] + ' ' + (dados['ESTADO'] || ''), 315, 579); // Juntei Municipio e Estado
+      desenhar(dados['MUNICIPIO'] + ' ' + (dados['ESTADO'] || ''), 315, 579); 
       desenhar(dataEmissao, 511, 580);          
 
       const pdfBytesFinal = await pdfDoc.save();
