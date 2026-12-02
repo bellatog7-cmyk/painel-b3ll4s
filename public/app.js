@@ -135,11 +135,12 @@
       };
 
       // COLUNA ESQUERDA
-      desenhar(dados['RENAVAM'], 31, 738);
-      desenhar(dados['PLACA'], 30, 712);
+      desenhar(dados['RENAVAM'], 31, 730); // Desceu 8 pontos
+      desenhar(dados['PLACA'], 30, 700);   // Desceu 12 pontos
+
       
       // Datas e Anos (usei a mesma altura da Placa)
-      desenhar(exercicio, 180, 712); // Exercício (ajuste o X 180 depois)
+      desenhar(exercicio, 180, 700);       // Exercício na mesma linha da placa
       desenhar(dados['ANO - FABRICAÇÃO'], 30, 650); // Estimativa
       desenhar(dados['ANO - MODELO'], 180, 650);    // Estimativa
       
