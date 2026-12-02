@@ -161,15 +161,15 @@
       desenhar(dados['ANO - FABRICAÇÃO'], 33, 681); 
       desenhar(dados['ANO - MODELO'], 103, 681);    
       
-      // NÚMERO DO CRV (Apaga os *** e coloca o número aleatório)
+      // NÚMERO DO CRV (Apaga os *** e sobe o número)
       page.drawRectangle({
         x: 31,
-        y: 625,
-        width: 120, // Aumentei a largura para garantir que cubra os ***
-        height: 20,
-        color: rgb(1, 1, 1), 
+        y: 625, // Posição Y do quadrado branco
+        width: 120, // Largura para cobrir os ***
+        height: 18, // Altura do quadrado branco (diminuí para não apagar a linha de baixo)
+        color: rgb(1, 1, 1), // Cor branca
       });
-      desenhar(gerarNumeroCrv(), 31, 637);
+      desenhar(gerarNumeroCrv(), 31, 645); // Subi o Y de 637 para 645
 
       // CÓDIGO DE SEGURANÇA DO CLA (ALEATÓRIO)
       desenhar(gerarNumeroAleatorio(), 30, 578); 
