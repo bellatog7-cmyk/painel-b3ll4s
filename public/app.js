@@ -162,6 +162,16 @@
         lotacao = '05P';
       }
 
+      // --- LÓGICA PARA SEPARAR MARCA E MODELO ---
+      let marcaModelo = dados['MARCA/MODELO'] || '';
+      let marca = marcaModelo;
+      let modelo = '';
+      if (marcaModelo.includes('/')) {
+        const partes = marcaModelo.split('/');
+        marca = partes[0].trim();
+        modelo = partes[1].trim();
+      }
+
       // --- COLUNA ESQUERDA ---
       desenhar(dados['RENAVAM'], 31, 733); 
       desenhar(dados['PLACA'], 31, 706);   
@@ -183,7 +193,10 @@
       // CÓDIGO DE SEGURANÇA DO CLA (ALEATÓRIO)
       desenhar(gerarNumeroAleatorio(), 30, 578); 
 
-      desenhar(dados['MARCA/MODELO'], 32, 543);    
+      // DESENHA MARCA E MODELO SEPARADOS
+      desenhar(`MARCA: ${marca}`, 32, 543);    
+      desenhar(`MODELO: ${modelo}`, 32, 525); 
+      
       desenhar(dados['ESPECIE'] + ' ' + (dados['TIPO DE VEICULO'] || ''), 31, 508); 
       
       // PLACA ANTERIOR / UF
