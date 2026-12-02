@@ -170,7 +170,7 @@
       desenhar(dados['ANO - FABRICAÇÃO'], 33, 681); 
       desenhar(dados['ANO - MODELO'], 103, 681);    
       
-      // NÚMERO DO CRV (Apaga os *** e sobe o número - Diminuído 1 ponto)
+      // NÚMERO DO CRV
       page.drawRectangle({
         x: 31,
         y: 640, 
@@ -178,7 +178,7 @@
         height: 18, 
         color: rgb(1, 1, 1), 
       });
-      desenhar(gerarNumeroCrv(), 31, 657); // Diminuído 1 ponto (era 658)
+      desenhar(gerarNumeroCrv(), 31, 657); 
 
       // CÓDIGO DE SEGURANÇA DO CLA (ALEATÓRIO)
       desenhar(gerarNumeroAleatorio(), 30, 578); 
@@ -205,8 +205,8 @@
       
       desenhar(dados['NÚM. MOTOR'], 316, 695);  
       
-      // LOTAÇÃO AUTOMÁTICA (Desenhada na linha do CMT/CMT)
-      desenhar(lotacao, 410, 695); 
+      // LOTAÇÃO AUTOMÁTICA (Movida para o X: 485 para ficar no campo correto)
+      desenhar(lotacao, 485, 695); 
       
       // CARROCERIA
       desenhar(dados['CARROCERIA'] || 'NÃO APLICAVEL', 315, 666);  
