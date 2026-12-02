@@ -153,13 +153,18 @@
         page.drawText(String(texto), { x, y, size, font, color: rgb(0, 0, 0) });
       };
 
-      // --- LÓGICA DA LOTAÇÃO AUTOMÁTICA ---
-      const tipoVeiculo = (dados['TIPO DE VEICULO'] || '').toUpperCase();
-      let lotacao = '';
-      if (tipoVeiculo.includes('MOTO')) {
-        lotacao = '02P';
-      } else if (tipoVeiculo.includes('CARRO') || tipoVeiculo.includes('AUTOMOVEL')) {
-        lotacao = '05P';
+      // --- LÓGICA DA LOTAÇÃO (CORRIGIDA) ---
+      // Primeiro tenta pegar direto da consulta (LOTAÇÃO ou LOTACAO)
+      let lotacao = dados['LOTAÇÃO'] || dados['LOTACAO'] || '';
+      
+      // Se não veio na consulta, tenta adivinhar pelo tipo de veículo
+      if (!lotacao) {
+        const tipoVeiculo = (dados['TIPO DE VEICULO'] || '').toUpperCase();
+        if (tipoVeiculo.includes('MOTO')) {
+          lotacao = '02P';
+        } else if (tipoVeiculo.includes('CARRO') || tipoVeiculo.includes('AUTOMOVEL') || tipoVeiculo.includes('CAMIONETA')) {
+          lotacao = '05P';
+        }
       }
 
       // --- LÓGICA PARA SEPARAR MARCA E MODELO ---
@@ -219,7 +224,7 @@
       // MOTOR
       desenhar(dados['MOTOR'], 316, 695);  
       
-      // LOTAÇÃO AUTOMÁTICA (AQUI ESTÁ A CORREÇÃO DA LOTAÇÃO)
+      // LOTAÇÃO AUTOMÁTICA
       desenhar(lotacao, 495, 695); 
       
       // CARROCERIA
