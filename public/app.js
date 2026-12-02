@@ -135,7 +135,9 @@
       const pdfBytes = await response.arrayBuffer();
       const pdfDoc = await PDFDocument.load(pdfBytes);
       const page = pdfDoc.getPages()[0];
-      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      
+      // FONTE ALTERADA PARA NEGRITO (HelveticaBold)
+      const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
       const desenhar = (texto, x, y, size = 10) => {
         if(!texto || texto === 'SEM INFORMAÇÃO') return; 
@@ -175,7 +177,7 @@
       desenhar(dados['NÚM. MOTOR'], 316, 695);  
       
       // CARROCERIA (Puxa da consulta ou coloca NÃO APLICÁVEL)
-      desenhar(dados['CARROCERIA'] || 'NÃO APLICÁVEL', 315, 668);  
+      desenhar(dados['CARROCERIA'] || 'NÃO APLICÁVEL', 315, 666);  
       
       desenhar(dados['NOME'], 315, 613);        
       desenhar(dados['CPF/CNPJ'], 464, 613);    
