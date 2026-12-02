@@ -219,13 +219,13 @@
       // MOTOR
       desenhar(dados['MOTOR'], 316, 695);  
       
-      // LOTAÇÃO AUTOMÁTICA
+      // LOTAÇÃO AUTOMÁTICA (AQUI ESTÁ A CORREÇÃO DA LOTAÇÃO)
       desenhar(lotacao, 495, 695); 
       
       // CARROCERIA
       desenhar(dados['CARROCERIA'] || 'NÃO APLICAVEL', 315, 666);  
       
-      // NOME (Subido para Y: 645)
+      // NOME
       desenhar(dados['NOME'], 315, 645);        
       desenhar(dados['CPF/CNPJ'], 464, 613);    
       
