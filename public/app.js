@@ -165,7 +165,7 @@
       desenhar(dados['CARROCERIA'], 315, 666);  // 840 - 166 = 674 - 8
       
       desenhar(dados['NOME'], 315, 613);        // 840 - 219 = 621 - 8
-      desenhar(dados['CPF/CNPJ'], 464, 614);    // 840 - 222 = 618 - 8
+      desenhar(dados['CPF/CNPJ'], 464, 613);    // 840 - 222 = 618 - 8
       
       desenhar(dados['MUNICIPIO'], 315, 579);   // 840 - 253 = 587 - 8
       desenhar(dataEmissao, 511, 580);          // 840 - 252 = 588 - 8        
