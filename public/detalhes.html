@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Detalhamento do Veículo - gov.br</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #f2f4f7; color: #333; }
+    
+    /* Cabeçalho Azul */
+    .header { background: #1351b4; color: white; padding: 20px 16px 30px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; position: relative; }
+    .gov-logo { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 15px; }
+    .badge { background: #168821; color: white; font-size: 10px; padding: 4px 8px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+    .header h1 { font-size: 18px; font-weight: 700; text-align: center; margin: 15px 0 5px; }
+    .header p { text-align: center; font-size: 13px; opacity: 0.9; }
+    .header .btn-digital { display: flex; justify-content: center; margin-top: 15px; }
+    .header .btn-digital span { border: 1px solid rgba(255,255,255,0.5); padding: 6px 12px; border-radius: 16px; font-size: 11px; display: flex; align-items: center; gap: 6px; }
+
+    /* Corpo / Cards */
+    .container { padding: 20px 16px; margin-top: -10px; }
+    
+    .section-title { font-size: 10px; font-weight: 700; color: #1351b4; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; margin-top: 15px; }
+    .section-value { font-size: 14px; font-weight: 700; color: #111; margin-bottom: 10px; }
+    
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+    .col { display: flex; flex-direction: column; }
+    
+    .label { font-size: 10px; font-weight: 600; color: #666; text-transform: uppercase; margin-bottom: 4px; }
+    .value { font-size: 13px; font-weight: 700; color: #111; word-break: break-all; }
+    .value-blue { font-size: 13px; font-weight: 700; color: #1351b4; word-break: break-all; }
+
+    .divider { height: 1px; background: #e0e0e0; margin: 15px 0; }
+
+    /* QR Code / Hash */
+    .qr-box { background: white; border-radius: 12px; padding: 20px; margin-top: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .qr-title { font-size: 10px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 0.5px; }
+    .qr-image { width: 150px; height: 150px; margin: 0 auto 15px; display: block; }
+    .hash-label { font-size: 10px; font-weight: 600; color: #666; text-transform: uppercase; margin-bottom: 5px; }
+    .hash-box { background: #f2f4f7; border: 1px solid #e0e0e0; padding: 8px 12px; border-radius: 6px; font-family: monospace; font-size: 12px; color: #333; word-break: break-all; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="gov-logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      <span>gov.br</span>
+    </div>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; opacity: 0.8;">DETRAN · TRÂNSITO</span>
+      <span class="badge">● DOCUMENTO AUTÊNTICO</span>
+    </div>
+
+    <h1>CERTIFICADO DE REGISTRO E<br>LICENCIAMENTO DE VEÍCULO</h1>
+    <p>Digital / Verificada</p>
+
+    <div class="btn-digital">
+      <span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        DIGITAL / VERIFICADA
+      </span>
+    </div>
+  </div>
+
+  <div class="container">
+    
+    <div class="section-title">PROPRIETÁRIO</div>
+    <div class="section-value" id="v-nome">---</div>
+    
+    <div class="row">
+      <div class="col">
+        <span class="label">PLACA</span>
+        <span class="value-blue" id="v-placa">---</span>
+      </div>
+      <div class="col">
+        <span class="label">RENAVAM</span>
+        <span class="value-blue" id="v-renavam">---</span>
+      </div>
+    </div>
+    
+    <div class="col">
+      <span class="label">MARCA / MODELO</span>
+      <span class="value" id="v-marca-modelo">---</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="row">
+      <div class="col">
+        <span class="label">CHASSI</span>
+        <span class="value" id="v-chassi">---</span>
+      </div>
+      <div class="col">
+        <span class="label">COR</span>
+        <span class="value" id="v-cor">---</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <span class="label">CATEGORIA</span>
+        <span class="value" id="v-categoria">---</span>
+      </div>
+      <div class="col">
+        <span class="label">TIPO DE VEÍCULO</span>
+        <span class="value" id="v-tipo">---</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <span class="label">ANO FAB. / MODELO</span>
+        <span class="value" id="v-ano">---</span>
+      </div>
+      <div class="col">
+        <span class="label">COMBUSTÍVEL</span>
+        <span class="value" id="v-combustivel">---</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <span class="label">CILINDRADAS</span>
+        <span class="value" id="v-cilindradas">---</span>
+      </div>
+      <div class="col">
+        <span class="label">POTÊNCIA</span>
+        <span class="value" id="v-potencia">---</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <span class="label">LOTAÇÃO</span>
+        <span class="value" id="v-lotacao">---</span>
+      </div>
+      <div class="col">
+        <span class="label">NÚMERO DO MOTOR</span>
+        <span class="value" id="v-motor">---</span>
+      </div>
+    </div>
+
+    <div class="col" style="margin-bottom: 15px;">
+      <span class="label">LOCAL DE EMPLACAMENTO</span>
+      <span class="value" id="v-local">---</span>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <span class="label">CPF/CNPJ PROPRIETÁRIO</span>
+        <span class="value-blue" id="v-cpf">---</span>
+      </div>
+      <div class="col">
+        <span class="label">CRLV</span>
+        <span class="value-blue" id="v-crlv">---</span>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col">
+        <span class="label">EXERCÍCIO</span>
+        <span class="value" id="v-exercicio">---</span>
+      </div>
+      <div class="col">
+        <span class="label">ÓRGÃO EMISSOR</span>
+        <span class="value">DETRAN</span>
+      </div>
+    </div>
+
+    <div class="qr-box">
+      <div class="qr-title">VALIDAÇÃO QR CODE</div>
+      <img id="v-qrcode" class="qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=VALIDACAO" alt="QR Code">
+      <div class="hash-label">HASH DE AUTENTICAÇÃO</div>
+      <div class="hash-box" id="v-hash">---</div>
+    </div>
+
+  </div>
+
+  <script>
+    // Função para ler os parâmetros da URL
+    const params = new URLSearchParams(window.location.search);
+    
+    // Pega os dados da URL ou define como '---'
+    const dados = {
+      nome: params.get('nome') || '---',
+      placa: params.get('placa') || '---',
+      renavam: params.get('renavam') || '---',
+      marcaModelo: params.get('marcaModelo') || '---',
+      chassi: params.get('chassi') || '---',
+      cor: params.get('cor') || '---',
+      categoria: params.get('categoria') || 'PARTICULAR',
+      tipo: params.get('tipo') || '---',
+      ano: params.get('ano') || '---',
+      combustivel: params.get('combustivel') || '---',
+      cilindradas: params.get('cilindradas') || '---',
+      potencia: params.get('potencia') || '---',
+      lotacao: params.get('lotacao') || '---',
+      motor: params.get('motor') || '---',
+      local: params.get('local') || '---',
+      cpf: params.get('cpf') || '---',
+      crlv: params.get('crlv') || '---',
+      exercicio: params.get('exercicio') || '---'
+    };
+
+    // Preenche os elementos HTML
+    document.getElementById('v-nome').innerText = dados.nome;
+    document.getElementById('v-placa').innerText = dados.placa;
+    document.getElementById('v-renavam').innerText = dados.renavam;
+    document.getElementById('v-marca-modelo').innerText = dados.marcaModelo;
+    document.getElementById('v-chassi').innerText = dados.chassi;
+    document.getElementById('v-cor').innerText = dados.cor;
+    document.getElementById('v-categoria').innerText = dados.categoria;
+    document.getElementById('v-tipo').innerText = dados.tipo;
+    document.getElementById('v-ano').innerText = dados.ano;
+    document.getElementById('v-combustivel').innerText = dados.combustivel;
+    document.getElementById('v-cilindradas').innerText = dados.cilindradas;
+    document.getElementById('v-potencia').innerText = dados.potencia;
+    document.getElementById('v-lotacao').innerText = dados.lotacao;
+    document.getElementById('v-motor').innerText = dados.motor;
+    document.getElementById('v-local').innerText = dados.local;
+    document.getElementById('v-cpf').innerText = dados.cpf;
+    document.getElementById('v-crlv').innerText = dados.crv;
+    document.getElementById('v-exercicio').innerText = dados.exercicio;
+
+    // Gera o Hash baseado na Placa e Renavam (para parecer autêntico)
+    const hash = btoa(dados.placa + dados.renavam).substring(0, 8);
+    document.getElementById('v-hash').innerText = hash;
+
+    // Gera a imagem do QR Code interno (opcional, para visual)
+    document.getElementById('v-qrcode').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${window.location.href}`;
+  </script>
+</body>
+</html>
