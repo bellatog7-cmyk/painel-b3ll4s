@@ -148,7 +148,7 @@
       
       // Pulando o Código de Segurança para não sobrescrever o ***
       
-      desenhar(dados['MARCA/MODELO'], 289, 551); // 840 - 289 = 551 - 8
+      desenhar(dados['MARCA/MODELO'], 289, 500); // 840 - 289 = 551 - 8
       desenhar(dados['ESPECIE'], 31, 508);      // 840 - 324 = 516 - 8
       
       desenhar(dados['CHASSI'], 32, 357);      // 840 - 255 = 585 - 8
