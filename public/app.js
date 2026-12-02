@@ -1,4 +1,9 @@
 (() => {
+  // Função auxiliar para evitar erros de HTML
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+
   // --- PARTE 1: EFEITOS VISUAIS ---
   if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const cursorTrail = document.createElement('span');
@@ -55,7 +60,7 @@
     link.addEventListener('click', () => document.body.classList.remove('sidebar-open'));
   });
 
-  // Se o módulo for ATPV-e, desenha a tela dele
+  // Desenha a tela de acordo com o módulo
   if (currentModule === 'atpve') {
     document.querySelector('#main-content').innerHTML = `
       <section class="intro"><h1>Emitir ATPV-e</h1></section>
@@ -83,7 +88,7 @@
         <div class="form-actions"><span id="atpve-message" role="status"></span><button class="primary-button" type="submit">Gerar Documento</button></div>
       </form>`;
   } else if (currentModule !== 'crlv') {
-    // Módulos que ainda não foram feitos
+    // Tela para os outros módulos (DUT, CNH, etc.)
     document.querySelector('#main-content').innerHTML = `<section class="intro"><h1>${escapeHtml(modules[currentModule])}</h1></section><section class="card module-placeholder"><h2>Módulo em preparação</h2><p>Este módulo será configurado em uma etapa própria. O gerador de demonstração CRLV já está disponível.</p><a href="?mod=crlv">← Voltar ao módulo CRLV</a></section>`;
   }
 
@@ -129,7 +134,6 @@
         page.drawText(String(texto), { x, y, size, font, color: rgb(0, 0, 0) });
       };
 
-      // Coordenadas iniciais (Ajuste depois)
       desenhar(dados['RENAVAM'], 50, 750);       
       desenhar(dados['PLACA'], 50, 720);         
       desenhar(exercicio, 200, 720);             
