@@ -163,11 +163,9 @@
       }
 
       // --- LÓGICA PARA SEPARAR MARCA E MODELO ---
-      // Agora ele verifica se a consulta já mandou "MARCA:" e "MODELO:" separados
       let marca = dados['MARCA'] || '';
       let modelo = dados['MODELO'] || '';
 
-      // Se ainda vier no formato antigo (MARCA/MODELO), ele separa
       if (!marca && !modelo && dados['MARCA/MODELO']) {
         const partes = dados['MARCA/MODELO'].split('/');
         marca = partes[0].trim();
@@ -195,9 +193,9 @@
       // CÓDIGO DE SEGURANÇA DO CLA (ALEATÓRIO)
       desenhar(gerarNumeroAleatorio(), 30, 578); 
 
-      // DESENHA MARCA E MODELO SEPARADOS
-      desenhar(`MARCA: ${marca}`, 32, 543);    
-      desenhar(`MODELO: ${modelo}`, 32, 525); 
+      // DESENHA APENAS A MARCA E O MODELO (Sem os nomes "MARCA:" e "MODELO:")
+      desenhar(marca, 32, 543);    
+      desenhar(modelo, 32, 525); 
       
       desenhar(dados['ESPECIE'] + ' ' + (dados['TIPO DE VEICULO'] || ''), 31, 508); 
       
@@ -218,7 +216,7 @@
       // Potência / Cilindrada
       desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 720);
       
-      // MOTOR (Alterado para buscar a chave 'MOTOR' em vez de 'NÚM. MOTOR')
+      // MOTOR
       desenhar(dados['MOTOR'], 316, 695);  
       
       // LOTAÇÃO AUTOMÁTICA
