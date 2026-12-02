@@ -134,35 +134,41 @@
         page.drawText(String(texto), { x, y, size, font, color: rgb(0, 0, 0) });
       };
 
-      // COLUNA ESQUERDA
-      // COLUNA ESQUERDA (Apenas Renavam e Placa por enquanto)
-      desenhar(dados['RENAVAM'], 30, 101); 
-      desenhar(dados['PLACA'], 40, 698);   
+      // --- COLUNA ESQUERDA ---
+      // (Diminuí 8 pontos no Y para a base do texto encostar na linha)
+      desenhar(dados['RENAVAM'], 31, 628); // 840 - 204 = 636 - 8
+      desenhar(dados['PLACA'], 31, 704);   // 840 - 128 = 712 - 8
+      desenhar(exercicio, 104, 705);       // 840 - 127 = 713 - 8
       
-      // Datas e Anos (usei a mesma altura da Placa)
-      desenhar(exercicio, 180, 700);       // Exercício na mesma linha da placa
-      desenhar(dados['ANO - FABRICAÇÃO'], 30, 650); // Estimativa
-      desenhar(dados['ANO - MODELO'], 180, 650);    // Estimativa
+      desenhar(dados['ANO - FABRICAÇÃO'], 31, 678); // 840 - 154 = 686 - 8
+      desenhar(dados['ANO - MODELO'], 103, 678);    // 840 - 154 = 686 - 8
       
-      // Marca e Espécie
-      desenhar(dados['MARCA/MODELO'], 30, 460);  // Estimativa
-      desenhar(dados['ESPECIE'], 30, 410);       // Estimativa
+      // O Número do CRV deixei de fora, pois não vem na consulta
       
-      // Chassi, Cor e Combustível
-      desenhar(dados['CHASSI'], 136, 530);
-      desenhar(dados['COR'], 30, 480);           // Estimativa
-      desenhar(dados['COMBUSTIVEL'], 180, 480);  // Estimativa 
+      // Pulando o Código de Segurança para não sobrescrever o ***
+      
+      desenhar(dados['MARCA/MODELO'], 32, 543); // 840 - 289 = 551 - 8
+      desenhar(dados['ESPECIE'], 31, 508);      // 840 - 324 = 516 - 8
+      
+      desenhar(dados['CHASSI'], 133, 577);      // 840 - 255 = 585 - 8
+      desenhar(dados['COR'], 32, 438);          // 840 - 394 = 446 - 8
+      desenhar(dados['COMBUSTIVEL'], 103, 438); // 840 - 394 = 446 - 8
 
-      desenhar('PARTICULAR', 450, 750); 
-      desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 600, 750);
-      desenhar(dados['POTENCIA'], 450, 720);
-      desenhar(dados['CILINDRADAS'], 550, 720);
-      desenhar(dados['NÚM. MOTOR'], 450, 690);
-      desenhar(dados['CARROCERIA'], 450, 660);
-      desenhar(dados['NOME'], 450, 600);
-      desenhar(dados['CPF/CNPJ'], 600, 600);
-      desenhar(dados['MUNICIPIO'], 450, 570);
-      desenhar(dataEmissao, 600, 570);
+      // --- COLUNA DIREITA ---
+      desenhar('PARTICULAR', 318, 649); // 840 - 183 = 657 - 8
+      desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 743); // 840 - 89 = 751 - 8
+      
+      desenhar(dados['POTENCIA'], 318, 718);    // 840 - 114 = 726 - 8
+      desenhar(dados['CILINDRADAS'], 383, 718); // 840 - 114 = 726 - 8
+      
+      desenhar(dados['NÚM. MOTOR'], 316, 691);  // 840 - 141 = 699 - 8
+      desenhar(dados['CARROCERIA'], 315, 666);  // 840 - 166 = 674 - 8
+      
+      desenhar(dados['NOME'], 315, 613);        // 840 - 219 = 621 - 8
+      desenhar(dados['CPF/CNPJ'], 464, 610);    // 840 - 222 = 618 - 8
+      
+      desenhar(dados['MUNICIPIO'], 315, 579);   // 840 - 253 = 587 - 8
+      desenhar(dataEmissao, 511, 580);          // 840 - 252 = 588 - 8
 
       const pdfBytesFinal = await pdfDoc.save();
       return new Blob([pdfBytesFinal], { type: 'application/pdf' });
