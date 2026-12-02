@@ -135,38 +135,41 @@
       };
 
       // --- COLUNA ESQUERDA ---
-      // Desci o Y em 22 pontos em média para o texto assentar na linha
-      desenhar(dados['RENAVAM'], 31, 614); 
-      desenhar(dados['PLACA'], 31, 690);   
-      desenhar(exercicio, 104, 690);       
+      // --- COLUNA ESQUERDA ---
+      // (Diminuí 8 pontos no Y para a base do texto encostar na linha)
+      desenhar(dados['RENAVAM'], 31, 628); // 840 - 204 = 636 - 8
+      desenhar(dados['PLACA'], 31, 704);   // 840 - 128 = 712 - 8
+      desenhar(exercicio, 104, 705);       // 840 - 127 = 713 - 8
       
-      desenhar(dados['ANO - FABRICAÇÃO'], 31, 664); 
-      desenhar(dados['ANO - MODELO'], 103, 664);    
+      desenhar(dados['ANO - FABRICAÇÃO'], 31, 678); // 840 - 154 = 686 - 8
+      desenhar(dados['ANO - MODELO'], 103, 678);    // 840 - 154 = 686 - 8
       
-      desenhar(dados['MARCA/MODELO'], 32, 529); 
-      desenhar(dados['ESPECIE'], 31, 494);      
+      // O Número do CRV deixei de fora, pois não vem na consulta
       
-      desenhar(dados['CHASSI'], 133, 563);      
-      desenhar(dados['COR'], 32, 424);          
-      desenhar(dados['COMBUSTIVEL'], 103, 424); 
+      // Pulando o Código de Segurança para não sobrescrever o ***
+      
+      desenhar(dados['MARCA/MODELO'], 32, 543); // 840 - 289 = 551 - 8
+      desenhar(dados['ESPECIE'], 31, 508);      // 840 - 324 = 516 - 8
+      
+      desenhar(dados['CHASSI'], 133, 577);      // 840 - 255 = 585 - 8
+      desenhar(dados['COR'], 32, 438);          // 840 - 394 = 446 - 8
+      desenhar(dados['COMBUSTIVEL'], 103, 438); // 840 - 394 = 446 - 8
 
       // --- COLUNA DIREITA ---
-      desenhar('PARTICULAR', 318, 635); 
-      // A capacidade estava caindo no topo (*,*). Desci bastante.
-      desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 725); 
+      desenhar('PARTICULAR', 318, 649); // 840 - 183 = 657 - 8
+      desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 743); // 840 - 89 = 751 - 8
       
-      desenhar(dados['POTENCIA'], 318, 704);    
-      desenhar(dados['CILINDRADAS'], 383, 704); 
+      desenhar(dados['POTENCIA'], 318, 718);    // 840 - 114 = 726 - 8
+      desenhar(dados['CILINDRADAS'], 383, 718); // 840 - 114 = 726 - 8
       
-      desenhar(dados['NÚM. MOTOR'], 316, 677);  
-      desenhar(dados['CARROCERIA'], 315, 652);  
+      desenhar(dados['NÚM. MOTOR'], 316, 691);  // 840 - 141 = 699 - 8
+      desenhar(dados['CARROCERIA'], 315, 666);  // 840 - 166 = 674 - 8
       
-      // O Nome estava na Carroceria e o CPF no Local. Desci e alinhei.
-      desenhar(dados['NOME'], 315, 599);        
-      desenhar(dados['CPF/CNPJ'], 464, 596);    
+      desenhar(dados['NOME'], 315, 613);        // 840 - 219 = 621 - 8
+      desenhar(dados['CPF/CNPJ'], 464, 610);    // 840 - 222 = 618 - 8
       
-      desenhar(dados['MUNICIPIO'], 315, 565);   
-      desenhar(dataEmissao, 511, 566);          
+      desenhar(dados['MUNICIPIO'], 315, 579);   // 840 - 253 = 587 - 8
+      desenhar(dataEmissao, 511, 580);          // 840 - 252 = 588 - 8        
 
       const pdfBytesFinal = await pdfDoc.save();
       return new Blob([pdfBytesFinal], { type: 'application/pdf' });
