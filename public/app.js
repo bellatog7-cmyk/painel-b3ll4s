@@ -163,13 +163,15 @@
       }
 
       // --- LÓGICA PARA SEPARAR MARCA E MODELO ---
-      let marcaModelo = dados['MARCA/MODELO'] || '';
-      let marca = marcaModelo;
-      let modelo = '';
-      if (marcaModelo.includes('/')) {
-        const partes = marcaModelo.split('/');
+      // Agora ele verifica se a consulta já mandou "MARCA:" e "MODELO:" separados
+      let marca = dados['MARCA'] || '';
+      let modelo = dados['MODELO'] || '';
+
+      // Se ainda vier no formato antigo (MARCA/MODELO), ele separa
+      if (!marca && !modelo && dados['MARCA/MODELO']) {
+        const partes = dados['MARCA/MODELO'].split('/');
         marca = partes[0].trim();
-        modelo = partes[1].trim();
+        modelo = partes[1] ? partes[1].trim() : '';
       }
 
       // --- COLUNA ESQUERDA ---
@@ -216,7 +218,8 @@
       // Potência / Cilindrada
       desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 720);
       
-      desenhar(dados['NÚM. MOTOR'], 316, 695);  
+      // MOTOR (Alterado para buscar a chave 'MOTOR' em vez de 'NÚM. MOTOR')
+      desenhar(dados['MOTOR'], 316, 695);  
       
       // LOTAÇÃO AUTOMÁTICA
       desenhar(lotacao, 500, 695); 
