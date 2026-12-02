@@ -148,8 +148,11 @@
       
       // Pulando o Código de Segurança para não sobrescrever o ***
       
-      desenhar(dados['MARCA/MODELO'], 133, 577); // 840 - 289 = 551 - 8
-      desenhar(dados['ESPECIE'], 31, 508);      // 840 - 324 = 516 - 8
+      // Marca/Modelo (Subindo para a caixa certa)
+      desenhar(dados['MARCA/MODELO'], 32, 543); // 840 - 289 = 551 (tirei 8 para assentar na linha)
+      
+      // Chassi (Colocando de volta no lugar dele)
+      desenhar(dados['CHASSI'], 133, 577);      // 840 - 255 = 585 (tirei 8 para assentar na linha)
       
       desenhar(dados['CHASSI'], 32, 289);      // 840 - 255 = 585 - 8
       desenhar(dados['COR'], 32, 438);          // 840 - 394 = 446 - 8
