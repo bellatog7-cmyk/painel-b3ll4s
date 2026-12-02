@@ -183,7 +183,7 @@
       // NÚMERO DO CRV
       page.drawRectangle({
         x: 31,
-        y: 640, 
+        y: 638, 
         width: 120, 
         height: 18, 
         color: rgb(1, 1, 1), 
