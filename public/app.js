@@ -156,7 +156,8 @@
       desenhar(dados['MARCA/MODELO'], 32, 543);    
       desenhar(dados['ESPECIE'], 31, 508);       // ESPÉCIE / TIPO
       
-      desenhar(dados['PLACA ANTERIOR / UF'], 31, 475); // PLACA ANTERIOR / UF
+      // PLACA ANTERIOR / UF (Puxando o mesmo valor da placa atual)
+      desenhar(dados['PLACA'], 31, 475); 
       desenhar(dados['CHASSI'], 133, 475);      
       
       desenhar(dados['COR'], 32, 438);          
