@@ -153,6 +153,15 @@
         page.drawText(String(texto), { x, y, size, font, color: rgb(0, 0, 0) });
       };
 
+      // --- LÓGICA DA LOTAÇÃO AUTOMÁTICA ---
+      const tipoVeiculo = (dados['TIPO DE VEICULO'] || '').toUpperCase();
+      let lotacao = '';
+      if (tipoVeiculo.includes('MOTO')) {
+        lotacao = '02P';
+      } else if (tipoVeiculo.includes('CARRO') || tipoVeiculo.includes('AUTOMOVEL')) {
+        lotacao = '05P';
+      }
+
       // --- COLUNA ESQUERDA ---
       desenhar(dados['RENAVAM'], 31, 733); 
       desenhar(dados['PLACA'], 31, 706);   
@@ -161,15 +170,15 @@
       desenhar(dados['ANO - FABRICAÇÃO'], 33, 681); 
       desenhar(dados['ANO - MODELO'], 103, 681);    
       
-      // NÚMERO DO CRV (Apaga os *** e sobe o número)
+      // NÚMERO DO CRV (Apaga os *** e sobe o número - Diminuído 1 ponto)
       page.drawRectangle({
         x: 31,
-        y: 640, // Subimos o quadrado branco
+        y: 640, 
         width: 120, 
         height: 18, 
         color: rgb(1, 1, 1), 
       });
-      desenhar(gerarNumeroCrv(), 31, 658); // Subimos o número
+      desenhar(gerarNumeroCrv(), 31, 657); // Diminuído 1 ponto (era 658)
 
       // CÓDIGO DE SEGURANÇA DO CLA (ALEATÓRIO)
       desenhar(gerarNumeroAleatorio(), 30, 578); 
@@ -179,7 +188,7 @@
       
       // PLACA ANTERIOR / UF
       desenhar(dados['PLACA'], 31, 475); 
-      // CHASSI (Empurrado para a direita: x 135)
+      // CHASSI 
       desenhar(dados['CHASSI'], 135, 475);      
       
       desenhar(dados['COR'], 32, 438);          
@@ -195,6 +204,9 @@
       desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 720);
       
       desenhar(dados['NÚM. MOTOR'], 316, 695);  
+      
+      // LOTAÇÃO AUTOMÁTICA (Desenhada na linha do CMT/CMT)
+      desenhar(lotacao, 410, 695); 
       
       // CARROCERIA
       desenhar(dados['CARROCERIA'] || 'NÃO APLICAVEL', 315, 666);  
