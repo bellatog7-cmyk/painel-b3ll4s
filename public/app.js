@@ -142,7 +142,7 @@
       desenhar(exercicio, 104, 706);       // 840 - 127 = 713 - 8
       
       desenhar(dados['ANO - FABRICAÇÃO'], 33, 681); // 840 - 154 = 686 - 8
-      desenhar(dados['ANO - MODELO'], 103, 681);    // 840 - 154 = 686 - 8
+      desenhar(dados['ANO - MODELO'], 75, 681);    // 840 - 154 = 686 - 8
       
       // O Número do CRV deixei de fora, pois não vem na consulta
       
