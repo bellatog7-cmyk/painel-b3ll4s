@@ -158,7 +158,7 @@
       desenhar('PARTICULAR', 318, 757); // 840 - 183 = 657 - 8
       desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 743); // 840 - 89 = 751 - 8
       
- desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 718);
+ desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 720);
       
       desenhar(dados['NÚM. MOTOR'], 316, 695);  // 840 - 141 = 699 - 8
       desenhar(dados['CARROCERIA'], 315, 666);  // 840 - 166 = 674 - 8
