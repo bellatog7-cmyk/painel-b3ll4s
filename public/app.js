@@ -226,7 +226,7 @@
       desenhar(lotacao, 540, 697); 
       
       // CARROCERIA
-      desenhar(dados['CARROCERIA'] || 'NÃO APLICAVEL', 315, 668);  
+      desenhar(dados['CARROCERIA'] || 'NÃO APLICAVEL', 315, 670);  
       
       // NOME
       desenhar(dados['NOME'], 315, 645);        
