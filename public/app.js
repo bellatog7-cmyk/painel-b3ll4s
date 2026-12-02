@@ -156,8 +156,17 @@
 
       // --- COLUNA DIREITA ---
       desenhar('PARTICULAR', 318, 757); // 840 - 183 = 657 - 8
-      // Desenha apenas o ponto no meio dos asteriscos
-      desenhar('.', 523, 758); 
+      // 1. Desenha um quadrado branco para apagar a sujeira original do PDF
+      page.drawRectangle({
+        x: 510, // Posição X de onde começa o quadrado
+        y: 735, // Posição Y de onde começa o quadrado
+        width: 30, // Largura do quadrado
+        height: 25, // Altura do quadrado
+        color: rgb(1, 1, 1), // Cor branca
+      });
+
+      // 2. Desenha o texto que você quer por cima do quadrado branco
+      desenhar('.', 520, 745); // Ajuste o X e Y para o ponto ficar no lugar certo
       
  desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 720);
       
