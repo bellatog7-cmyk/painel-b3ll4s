@@ -167,7 +167,9 @@
       desenhar(dados['CPF/CNPJ'], 464, 613);    // 840 - 222 = 618 - 8
       
       desenhar(dados['MUNICIPIO'], 315, 579);   // 840 - 253 = 587 - 8
-      desenhar(dataEmissao, 511, 580);          // 840 - 252 = 588 - 8        
+      desenhar(dataEmissao, 511, 580);          // 840 - 252 = 588 - 8   
+            // Capacidade: pega a quantidade de passageiros e desenha no lugar do *,*
+      desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 743); 
 
       const pdfBytesFinal = await pdfDoc.save();
       return new Blob([pdfBytesFinal], { type: 'application/pdf' });
