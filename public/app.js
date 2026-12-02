@@ -225,7 +225,8 @@
       // CARROCERIA
       desenhar(dados['CARROCERIA'] || 'NÃO APLICAVEL', 315, 666);  
       
-      desenhar(dados['NOME'], 315, 613);        
+      // NOME (Subido para Y: 625 para não encostar no CPF)
+      desenhar(dados['NOME'], 315, 625);        
       desenhar(dados['CPF/CNPJ'], 464, 613);    
       
       desenhar(dados['MUNICIPIO'] + ' ' + (dados['ESTADO'] || ''), 315, 579); 
