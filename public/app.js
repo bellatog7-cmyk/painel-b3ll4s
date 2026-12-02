@@ -149,7 +149,7 @@
       // Pulando o Código de Segurança para não sobrescrever o ***
       
       desenhar(dados['MARCA/MODELO'], 32, 543); // 840 - 289 = 551 (tirei 8 para assentar na linha)   
-      desenhar(dados['CHASSI'], 133, 577);      // 840 - 255 = 585 (tirei 8 para assentar na linha)
+      desenhar(dados['CHASSI'], 133, 566);      // 840 - 255 = 585 (tirei 8 para assentar na linha)
       
       desenhar(dados['COR'], 32, 438);          // 840 - 394 = 446 - 8
       desenhar(dados['COMBUSTIVEL'], 103, 438); // 840 - 394 = 446 - 8
