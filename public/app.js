@@ -156,7 +156,8 @@
 
       // --- COLUNA DIREITA ---
       desenhar('PARTICULAR', 318, 757); // 840 - 183 = 657 - 8
-      desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 743); // 840 - 89 = 751 - 8
+      // Capacidade: pega a quantidade de passageiros e desenha no lugar do *,*
+      desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 743); 
       
  desenhar(`${dados['POTENCIA'] || ''} / ${dados['CILINDRADAS'] || ''}`, 318, 720);
       
@@ -168,8 +169,6 @@
       
       desenhar(dados['MUNICIPIO'], 315, 579);   // 840 - 253 = 587 - 8
       desenhar(dataEmissao, 511, 580);          // 840 - 252 = 588 - 8   
-            // Capacidade: pega a quantidade de passageiros e desenha no lugar do *,*
-      desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 513, 743); 
 
       const pdfBytesFinal = await pdfDoc.save();
       return new Blob([pdfBytesFinal], { type: 'application/pdf' });
