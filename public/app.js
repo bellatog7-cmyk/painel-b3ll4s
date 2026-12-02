@@ -194,8 +194,9 @@
       desenhar(gerarNumeroAleatorio(), 30, 578); 
 
       // DESENHA APENAS A MARCA E O MODELO (Sem os nomes "MARCA:" e "MODELO:")
+      // Subimos o Modelo para Y: 530 para não bater na linha do ESPÉCIE
       desenhar(marca, 32, 543);    
-      desenhar(modelo, 32, 525); 
+      desenhar(modelo, 32, 530); 
       
       desenhar(dados['ESPECIE'] + ' ' + (dados['TIPO DE VEICULO'] || ''), 31, 508); 
       
@@ -219,7 +220,7 @@
       // MOTOR
       desenhar(dados['MOTOR'], 316, 695);  
       
-      // LOTAÇÃO AUTOMÁTICA (Posição X: 495)
+      // LOTAÇÃO AUTOMÁTICA
       desenhar(lotacao, 495, 695); 
       
       // CARROCERIA
