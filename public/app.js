@@ -134,16 +134,23 @@
         page.drawText(String(texto), { x, y, size, font, color: rgb(0, 0, 0) });
       };
 
-      desenhar(dados['RENAVAM'], 50, 750);       
-      desenhar(dados['PLACA'], 50, 720);         
-      desenhar(exercicio, 200, 720);             
-      desenhar(dados['ANO - FABRICAÇÃO'], 50, 690); 
-      desenhar(dados['ANO - MODELO'], 200, 690);    
-      desenhar(dados['MARCA/MODELO'], 50, 600);  
-      desenhar(dados['ESPECIE'], 50, 570);       
-      desenhar(dados['CHASSI'], 50, 540);        
-      desenhar(dados['COR'], 50, 510);           
-      desenhar(dados['COMBUSTIVEL'], 200, 510);  
+      // COLUNA ESQUERDA
+      desenhar(dados['RENAVAM'], 31, 738);
+      desenhar(dados['PLACA'], 30, 712);
+      
+      // Datas e Anos (usei a mesma altura da Placa)
+      desenhar(exercicio, 180, 712); // Exercício (ajuste o X 180 depois)
+      desenhar(dados['ANO - FABRICAÇÃO'], 30, 650); // Estimativa
+      desenhar(dados['ANO - MODELO'], 180, 650);    // Estimativa
+      
+      // Marca e Espécie
+      desenhar(dados['MARCA/MODELO'], 30, 460);  // Estimativa
+      desenhar(dados['ESPECIE'], 30, 410);       // Estimativa
+      
+      // Chassi, Cor e Combustível
+      desenhar(dados['CHASSI'], 136, 530);
+      desenhar(dados['COR'], 30, 480);           // Estimativa
+      desenhar(dados['COMBUSTIVEL'], 180, 480);  // Estimativa 
 
       desenhar('PARTICULAR', 450, 750); 
       desenhar(dados['QUANTIDADE DE PASSAGEIROS'], 600, 750);
