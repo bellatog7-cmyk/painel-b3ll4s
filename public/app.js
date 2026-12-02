@@ -154,10 +154,8 @@
       };
 
       // --- LÓGICA DA LOTAÇÃO (CORRIGIDA) ---
-      // Primeiro tenta pegar direto da consulta (LOTAÇÃO ou LOTACAO)
       let lotacao = dados['LOTAÇÃO'] || dados['LOTACAO'] || '';
       
-      // Se não veio na consulta, tenta adivinhar pelo tipo de veículo
       if (!lotacao) {
         const tipoVeiculo = (dados['TIPO DE VEICULO'] || '').toUpperCase();
         if (tipoVeiculo.includes('MOTO')) {
@@ -224,8 +222,8 @@
       // MOTOR
       desenhar(dados['MOTOR'], 316, 695);  
       
-      // LOTAÇÃO AUTOMÁTICA
-      desenhar(lotacao, 495, 695); 
+      // LOTAÇÃO AUTOMÁTICA (Posição X: 540, Y: 691)
+      desenhar(lotacao, 540, 691); 
       
       // CARROCERIA
       desenhar(dados['CARROCERIA'] || 'NÃO APLICAVEL', 315, 666);  
