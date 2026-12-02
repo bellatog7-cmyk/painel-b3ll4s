@@ -4,10 +4,19 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
-  // Função para gerar um número aleatório de 11 dígitos
+  // Função para gerar um número aleatório de 11 dígitos (Código de Segurança)
   function gerarNumeroAleatorio() {
     let numero = '';
     for (let i = 0; i < 11; i++) {
+      numero += Math.floor(Math.random() * 10);
+    }
+    return numero;
+  }
+
+  // Função para gerar um número aleatório de 12 dígitos (Número do CRV)
+  function gerarNumeroCrv() {
+    let numero = '';
+    for (let i = 0; i < 12; i++) {
       numero += Math.floor(Math.random() * 10);
     }
     return numero;
@@ -136,7 +145,7 @@
       const pdfDoc = await PDFDocument.load(pdfBytes);
       const page = pdfDoc.getPages()[0];
       
-      // FONTE ALTERADA PARA NEGRITO (HelveticaBold)
+      // Fonte em Negrito
       const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
 
       const desenhar = (texto, x, y, size = 10) => {
@@ -152,6 +161,9 @@
       desenhar(dados['ANO - FABRICAÇÃO'], 33, 681); 
       desenhar(dados['ANO - MODELO'], 103, 681);    
       
+      // NÚMERO DO CRV (ALEATÓRIO DE 12 DÍGITOS)
+      desenhar(gerarNumeroCrv(), 31, 637);
+
       // CÓDIGO DE SEGURANÇA DO CLA (ALEATÓRIO)
       desenhar(gerarNumeroAleatorio(), 30, 578); 
 
