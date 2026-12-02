@@ -175,7 +175,7 @@
       desenhar(dados['NÚM. MOTOR'], 316, 695);  
       
       // CARROCERIA (Puxa da consulta ou coloca NÃO APLICÁVEL)
-      desenhar(dados['CARROCERIA'] || 'NÃO APLICÁVEL', 315, 666);  
+      desenhar(dados['CARROCERIA'] || 'NÃO APLICÁVEL', 315, 668);  
       
       desenhar(dados['NOME'], 315, 613);        
       desenhar(dados['CPF/CNPJ'], 464, 613);    
