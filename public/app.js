@@ -136,7 +136,7 @@
 
       // COLUNA ESQUERDA
       // COLUNA ESQUERDA (Apenas Renavam e Placa por enquanto)
-      desenhar(dados['RENAVAM'], 40, 725); 
+      desenhar(dados['RENAVAM'], 30, 101); 
       desenhar(dados['PLACA'], 40, 698);   
       
       // Datas e Anos (usei a mesma altura da Placa)
